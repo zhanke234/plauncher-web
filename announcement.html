@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="renderer" content="webkit">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=8">
+    <meta content="telephone=no, address=no" name="format-detection">
+    <meta name="description" content="HuCraft是一个高版本Minecraft(我的世界)生存服务器，服务器提供原汁原味的游戏体验，三界死亡不掉落，保留所有生电特性，允许基岩版和Java版玩家互通，同时具有公会、领地、经济等多种玩法，具备优秀的反作弊能力，始终提供最先进的游戏技术支持。">
+    <meta name="keywords" content="生存服务器,Minecraft,我的世界,生存,原版生存,公会,插件服,生电,生电服务器,离线可进,死亡不掉落,高版本,互通服,基岩版,java版">
+     
+    <title>服务器公告 :: HuCraft Network</title>
+
+    <link rel="icon" href="https://assets.plauncher.cn/favicon.webp">
+    <link rel="stylesheet" href="style/index.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+<div id="page-top">
+    <div id="header">
+        <div id="header-icon">
+            <img src="https://assets.plauncher.cn/favicon.webp" height="64" alt="RoyalPixel">
+        </div>
+        <div id="header-nav">
+            <div class="link"><a href="index.html" target="_blank"><span>主页</span></a></div>
+            <div class="link"><a href="https://qm.qq.com/q/hK3QyzamKA" target="_blank">官方群</a></div>
+            <div class="link"><a href="ip.html" target="_blank">IP地址</div>
+            <div class="link"><a href="announcement.html" style="color: rgba(209, 15, 193, 0.75)" target="_blank">公告</a></div>
+            <div class="link"><a href="http://donate2.plauncher.cn/" target="_blank">赞助</a></div>
+        </div>
+    </div>
+</div>
+    <div class="section" style="margin-top: 100px;">
+        <div class="section-inner" id="2026021501">
+            <h1>[更新]鲁棒性更新</h1>
+            <small>发布日期：2026年2月15日</small>
+            <h2>概述</h2>
+            <p>本次更新加强了外挂端的鲁棒性，避免极端问题下出现崩服。</p>
+            <p>服主最近可能会重新投入到Pixel Launcher（像素启动器）的开发工作中了，欢迎各位监督：https://hubei-dev.plauncher.cn:37373/PixelLauncher</p>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-inner" id="2026021402">
+            <h1>[视频]发布了新的宣传视频</h1>
+            <small>发布日期：2026年2月14日</small>
+            <h2>视频</h2>
+            <iframe width="500px" height="281px" src="//player.bilibili.com/player.html?isOutside=true&aid=116069192699650&bvid=BV19aZjBmEMx&cid=36062629621&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-inner" id="2026021401">
+            <h1>[快讯]胜利属于Eden*</h1>
+            <small>发布日期：2026年2月14日</small>
+            <h2>概述</h2>
+            <p>2026年2月14日，<span class="gh">Eden*公会</span>玩家@suiman@和无意识の妖怪在我服云主机提供商芯创云举办的【抢龙蛋活动】中抢得龙蛋，获得云服务商奖励的【297元服务器余额】奖励，赛后果断拒绝所给的60元现金。</p>
+        </div>
+    </div>
+</body>
+<script>
+    function copyIp(){
+        let copy = document.createElement("textarea");
+        copy.style.position = "absolute";
+        copy.style.left = "-99999px";
+        copy.style.top = "0";
+        copy.setAttribute("id", "ta");
+        document.body.appendChild(copy);
+        copy.textContent = "mc.hucraft.love";
+        copy.select();
+        document.execCommand("copy");
+        document.getElementById("copyAddress").innerHTML = "复制中..";
+        setTimeout(function(){
+            document.getElementById("copyAddress").innerHTML = "<span style='font-weight: 300'>复制成功！</span>";
+        },1000)
+        setTimeout(function(){
+            document.getElementById("copyAddress").innerHTML = "复制IP";
+        },1900)
+    }
+    function displayGongGao(){document.getElementById("gong_gao").style.display="block";}
+    function closeGongGao(){document.getElementById("gong_gao").style.display="none";}
+    function updatePlayercount() {
+        $.get(`https://uapis.cn/api/v1/game/minecraft/serverstatus?server=mc.hucraft.love`, (result) => {
+            if (result.hasOwnProperty('version')) {
+                $("#playerNum").html(result.players)
+            } else {
+                $("#playercount").html("服务器已离线");
+            }
+        });
+    };
+    updatePlayercount();
+</script>
+</html>

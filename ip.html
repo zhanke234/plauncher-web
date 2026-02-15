@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="renderer" content="webkit">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=8">
+    <meta content="telephone=no, address=no" name="format-detection">
+    <meta name="description" content="HuCraft是一个高版本Minecraft(我的世界)生存服务器，服务器提供原汁原味的游戏体验，三界死亡不掉落，保留所有生电特性，允许基岩版和Java版玩家互通，同时具有公会、领地、经济等多种玩法，具备优秀的反作弊能力，始终提供最先进的游戏技术支持。">
+    <meta name="keywords" content="生存服务器,Minecraft,我的世界,生存,原版生存,公会,插件服,生电,生电服务器,离线可进,死亡不掉落,高版本,互通服,基岩版,java版">
+     
+    <title>服务器IP :: HuCraft Network</title>
+
+    <link rel="icon" href="https://assets.plauncher.cn/favicon.webp">
+    <link rel="stylesheet" href="style/index.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+<div id="page-top">
+    <div id="header">
+        <div id="header-icon">
+            <img src="https://assets.plauncher.cn/favicon.webp" height="64" alt="RoyalPixel">
+        </div>
+        <div id="header-nav">
+            <div class="link"><a href="index.html" target="_blank"><span>主页</span></a></div>
+            <div class="link"><a href="https://qm.qq.com/q/hK3QyzamKA" target="_blank">官方群</a></div>
+            <div class="link"><a href="ip.html" target="_blank" style="color: rgba(209, 15, 193, 0.75)">IP地址</div>
+            <div class="link"><a href="announcement.html" target="_blank">公告</a></div>
+            <div class="link"><a href="http://donate2.plauncher.cn/" target="_blank">赞助</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="section"  style="margin-top: 100px;">
+    <div class="section-inner">
+        <h1>服务器IP</h1>
+        <small>上次更新：2026年2月15日</small>
+        <h2>Java版（有电脑的最好玩这个）
+        </h2>
+        <p><b>还不知道怎么启动游戏？<a href="https://www.bilibili.com/video/BV15Y3WzME1Q" target="_blank">点我查看教程</a></b></p>
+        <p><b>游戏版本：</b>1.21.11</p>
+        <p><b>IP地址：</b>mc.hucraft.love</p>
+        <p><a href="https://pcl2.aoe.top/" target="_blank">PCL2下载</a> | <a href="https://aka.ms/download-jdk/microsoft-jdk-25.0.2-windows-x64.exe" target="_blank">Java下载（OpenJDK25）</a></p>
+        <p>建议模组（Fabric）：FreeCam、Lambd的动态光源、REI物品管理器、Xaero的小地图、迷你HUD、纳、苹果皮、输入法冲突修复、Iris Shaders、Ok Zoomer</p>
+        <h2>基岩版</h2>
+        <p><b>基岩版教程请查看群文件，群文件中有腐竹亲自录制的视频教程</b></p>
+        <p><b>游戏版本：</b>1.21.12x-1.21.130</p>
+        <p><b>服务器名随便填，<b>IP地址填be.hucraft.love</b>，<b>端口号填35147</b></p>
+        <p>游戏apk见群文件，苹果用户暂时无法游玩（即使可以下载）</p>
+    </div>
+</div>
+</body>
+<script>
+    function copyIp(){
+        let copy = document.createElement("textarea");
+        copy.style.position = "absolute";
+        copy.style.left = "-99999px";
+        copy.style.top = "0";
+        copy.setAttribute("id", "ta");
+        document.body.appendChild(copy);
+        copy.textContent = "mc.hucraft.love";
+        copy.select();
+        document.execCommand("copy");
+        document.getElementById("copyAddress").innerHTML = "复制中..";
+        setTimeout(function(){
+            document.getElementById("copyAddress").innerHTML = "<span style='font-weight: 300'>复制成功！</span>";
+        },1000)
+        setTimeout(function(){
+            document.getElementById("copyAddress").innerHTML = "复制IP";
+        },1900)
+    }
+    function displayGongGao(){document.getElementById("gong_gao").style.display="block";}
+    function closeGongGao(){document.getElementById("gong_gao").style.display="none";}
+    function updatePlayercount() {
+        $.get(`https://uapis.cn/api/v1/game/minecraft/serverstatus?server=mc.hucraft.love`, (result) => {
+            if (result.hasOwnProperty('version')) {
+                $("#playerNum").html(result.players)
+            } else {
+                $("#playercount").html("服务器已离线");
+            }
+        });
+    };
+    updatePlayercount();
+</script>
+</html>

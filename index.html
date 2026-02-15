@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="renderer" content="webkit">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=8">
+    <meta content="telephone=no, address=no" name="format-detection">
+    <meta name="description" content="HuCraft是一个高版本Minecraft(我的世界)生存服务器，服务器提供原汁原味的游戏体验，三界死亡不掉落，保留所有生电特性，允许基岩版和Java版玩家互通，同时具有公会、领地、经济等多种玩法，具备优秀的反作弊能力，始终提供最先进的游戏技术支持。">
+    <meta name="keywords" content="生存服务器,Minecraft,我的世界,生存,原版生存,公会,插件服,生电,生电服务器,离线可进,死亡不掉落,高版本,互通服,基岩版,java版">
+     
+    <title>HuCraft — 高版本Minecraft生存服务器，三界不掉，支持离线，保留所有生电特性，基岩版与Java版互通服务器</title>
+
+    <link rel="icon" href="https://assets.plauncher.cn/favicon.webp">
+    <link rel="stylesheet" href="style/index.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+<div id="page-top">
+    <div id="header">
+        <div id="header-icon">
+            <img src="https://assets.plauncher.cn/favicon.webp" height="64" alt="RoyalPixel">
+        </div>
+        <div id="header-nav">
+            <div class="link"><a href="#" target="_blank"><span style="color: rgba(209, 15, 193, 0.75)">主页</span></a></div>
+            <div class="link"><a href="https://qm.qq.com/q/hK3QyzamKA" target="_blank">官方群</a></div>
+            <div class="link"><a href="ip.html" target="_blank">IP地址</div>
+            <div class="link"><a href="announcement.html" target="_blank">公告</a></div>
+            <div class="link"><a href="http://donate2.plauncher.cn/" target="_blank">赞助</a></div>
+        </div>
+    </div>
+    <div id="page-header-inner">
+        <div id="page-header-inner-left">
+            <div class="big-title">
+                <div class="tie">基岩互通 · 三界不掉 · 支持离线</div>
+                <h3>HuCraft</h3>
+                <h6>高版本生存服务器<sup id="tag">1.21.11</sup></h6>
+            </div>
+            <div id="playercount"><p>与<span id="playerNum">N/A</span>人在<span>mc.hucraft.love</span>游玩</p></div>
+        </div>
+        <div id="page-header-inner-right">
+            <img src="https://assets.plauncher.cn/player.webp" alt="玩家">
+        </div>
+    </div>
+</div>
+<div id="gong_gao">
+    <div id="gong_gao_top">服务器公告</div>
+    <div id="gong_gao_inner">CM-Client 疑似存在违规代码行为，可能导致作弊或后门行为。在此客户端开源前，服务器对其进行永久封禁禁令</div>
+    <div id="gong_gao_foot" onclick="closeGongGao()">我知道了</div>
+</div>
+<div id="footer">
+    Copyright &copy; 2026 HuCraft 版权所有. 图片资源存储由Pixel Launcher国内加速线路（备案号：豫ICP备2025123004号-2）提供<br/>
+    所用背景图由CTS7luo摄于2026年1月17日于Eden公会，光影包来源于互联网，若有侵权请联系1669808160@qq.com删除，未经允许禁止转载
+</div>
+</body>
+<script>
+    function copyIp(){
+        let copy = document.createElement("textarea");
+        copy.style.position = "absolute";
+        copy.style.left = "-99999px";
+        copy.style.top = "0";
+        copy.setAttribute("id", "ta");
+        document.body.appendChild(copy);
+        copy.textContent = "mc.hucraft.love";
+        copy.select();
+        document.execCommand("copy");
+        document.getElementById("copyAddress").innerHTML = "复制中..";
+        setTimeout(function(){
+            document.getElementById("copyAddress").innerHTML = "<span style='font-weight: 300'>复制成功！</span>";
+        },1000)
+        setTimeout(function(){
+            document.getElementById("copyAddress").innerHTML = "复制IP";
+        },1900)
+    }
+    function displayGongGao(){document.getElementById("gong_gao").style.display="block";}
+    function closeGongGao(){document.getElementById("gong_gao").style.display="none";}
+    function updatePlayercount() {
+        $.get(`https://uapis.cn/api/v1/game/minecraft/serverstatus?server=mc.hucraft.love`, (result) => {
+            if (result.hasOwnProperty('version')) {
+                $("#playerNum").html(result.players)
+            } else {
+                $("#playercount").html("服务器已离线");
+            }
+        });
+    };
+    updatePlayercount();
+</script>
+</html>
